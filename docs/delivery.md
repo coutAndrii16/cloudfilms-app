@@ -173,20 +173,25 @@ flowchart LR
 ### 6.1. GitHub — до переносу в Azure Repos
 
 Рішення 27.12: поки організації в Azure DevOps немає, репозиторій живе на GitHub
-(`coutAndrii16/cloudfilms-app`, публічний). Правила ті самі, що вище, — інші засоби:
+(`coutAndrii16/cloudfilms-app`, публічний). Правила ті самі, що вище, — інші засоби.
+Налаштовано 27.12 через API (GitHub CLI):
 
 | Що | Де на GitHub | Стан |
 |---|---|---|
-| Гілка за замовчуванням — `develop`; дозволені squash і rebase, merge commits вимкнені | Settings → General | ⬜ |
-| Secret scanning і push protection (безкоштовно для публічних репозиторіїв) | Settings → Code security | ⬜ |
-| Ruleset для `main` і `develop`: без прямих push і force push, видалення заборонене, PR обов'язковий, перевірки CI обов'язкові (`dotnet`, `frontend`, `docker`, `gitleaks`), лінійна історія | Rules → Rulesets | ⬜ |
-| 1 схвалення і ревʼю від Code Owners — після того, як команда стане collaborators | ruleset; Settings → Collaborators | ⬜ |
+| Гілка за замовчуванням — `develop`; заголовок squash-коміта = заголовок PR; гілка після злиття видаляється автоматично | Settings → General | ✅ |
+| Secret scanning і push protection (безкоштовно для публічних репозиторіїв) | Settings → Code security | ✅ |
+| Ruleset `develop`: без прямих push і force push, видалення заборонене, PR обов'язковий, перевірки CI обов'язкові (`dotnet`, `frontend`, `docker`, `gitleaks`), лінійна історія, злиття лише squash | Rules → Rulesets | ✅ |
+| Ruleset `main`: те саме, але злиття — merge commit (див. нижче) | Rules → Rulesets | ✅ |
+| 1 схвалення і ревʼю від Code Owners — після того, як команда стане collaborators (зараз схвалень 0: в репозиторії один учасник) | ruleset; Settings → Collaborators | ⬜ |
 | CI: lint → test → build, збірка образів без push, gitleaks | `.github/workflows/ci.yml` | ✅ |
 | Шаблон PR і CODEOWNERS | `.github/pull_request_template.md`, `.github/CODEOWNERS` | ✅ |
 
-Відмінність від Azure DevOps: «Rebase and merge» на GitHub переписує SHA, тож коміт
-у `main` — не той самий об'єкт, що в `develop` (розділ 3). Поки немає деплою, це
-не впливає; в Azure Repos для `main` перемкнути на «Rebase and fast-forward».
+Відмінність від Azure DevOps — злиття `develop` → `main`. На GitHub немає
+«Rebase and fast-forward», а «Rebase and merge» переписує SHA, тож після кожного
+релізу `develop` розходився б із `main`. Тому на GitHub реліз завершується merge
+commit: історія `main` нелінійна, але коміти `develop` лишаються його предками, і
+образ `sha-<7>` з `develop` — той самий (розділ 3). В Azure Repos для `main`
+перемкнути на «Rebase and fast-forward».
 Після переносу: політики гілок і обов'язкові ревʼюери замість ruleset і CODEOWNERS,
 `pipelines/app.yml` замість Actions.
 
