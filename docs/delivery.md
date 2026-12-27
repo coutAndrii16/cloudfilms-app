@@ -174,7 +174,7 @@ flowchart LR
 
 Рішення 27.12: поки організації в Azure DevOps немає, репозиторій живе на GitHub
 (`coutAndrii16/cloudfilms-app`, публічний). Правила ті самі, що вище, — інші засоби.
-Налаштовано 27.12 через API (GitHub CLI):
+Налаштовано 27–28.12 через API (GitHub CLI):
 
 | Що | Де на GitHub | Стан |
 |---|---|---|
@@ -182,6 +182,8 @@ flowchart LR
 | Secret scanning і push protection (безкоштовно для публічних репозиторіїв) | Settings → Code security | ✅ |
 | Ruleset `develop`: без прямих push і force push, видалення заборонене, PR обов'язковий, перевірки CI обов'язкові (`dotnet`, `frontend`, `docker`, `gitleaks`), лінійна історія, злиття лише squash | Rules → Rulesets | ✅ |
 | Ruleset `main`: те саме, але злиття — merge commit (див. нижче) | Rules → Rulesets | ✅ |
+| Ruleset `release/*` і `hotfix/*`: без force push. Гілки заздалегідь не створюють — їх відгалужують під час релізу (`release/X.Y.Z` від `develop`) чи хотфіксу (`hotfix/X.Y.Z` від `main`) | Rules → Rulesets | ✅ |
+| Ruleset тегів `v*`: тег не можна пересунути на інший коміт чи видалити; створювати нові теги — можна | Rules → Rulesets | ✅ |
 | 1 схвалення і ревʼю від Code Owners — після того, як команда стане collaborators (зараз схвалень 0: в репозиторії один учасник) | ruleset; Settings → Collaborators | ⬜ |
 | CI: lint → test → build, збірка образів без push, gitleaks | `.github/workflows/ci.yml` | ✅ |
 | Шаблон PR і CODEOWNERS | `.github/pull_request_template.md`, `.github/CODEOWNERS` | ✅ |
@@ -194,8 +196,14 @@ flowchart LR
 commit: історія `main` нелінійна, але коміти `develop` лишаються його предками, і
 образ `sha-<7>` з `develop` — той самий (розділ 3). В Azure Repos для `main`
 перемкнути на «Rebase and fast-forward».
-Після переносу: політики гілок і обов'язкові ревʼюери замість ruleset і CODEOWNERS,
+Після переносу: політики гілок і обовʼязкові ревʼюери замість ruleset і CODEOWNERS,
 `pipelines/app.yml` замість Actions.
+
+Слайд GitFlow гуртка (розділ 1) на GitHub виглядає так: `feature/*` і `fix/*` —
+вільні гілки від `develop`, PR у `develop` (squash); реліз — PR `develop` → `main`
+(merge commit) і тег `vX.Y.Z`; `hotfix/*` — гілка від `main`, PR у `main` (merge
+commit), тег, потім PR назад у `develop` (squash). Гілку `release/*` відгалужують
+від `develop` лише за запасним варіантом розділу 1 — правила на неї вже поширені.
 
 ### 6.2. Сповіщення в Teams
 
