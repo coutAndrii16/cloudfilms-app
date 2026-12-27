@@ -3,7 +3,8 @@ name: Notify Teams
 # Сповіщення в канал Teams за зразком гуртка (docs/delivery.md §6.2):
 # подія → JSON {"detailedMessage": {"html": …}} → секретна адреса вебхуку Workflows.
 # Підписано лише на те, що потребує дії або корисно знати команді:
-#   - PR відкрито, переведено з чернетки, перевідкрито або запрошено ревʼюера — потрібне ревʼю;
+#   - PR зі змінами у frontend/ відкрито, переведено з чернетки, перевідкрито або
+#     запрошено ревʼюера — потрібне ревʼю (бекенд-PR Андрій зливає сам, рішення 27.12);
 #   - PR злито — команда бачить, що шматок роботи зроблено;
 #   - CI впав — потрібне виправлення.
 # Адреса вебхуку — секрет репозиторія TEAMS_WEBHOOK_URL; без нього нічого не надсилається.
@@ -17,6 +18,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
   notify:
@@ -28,8 +30,25 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
+      - name: Does the pull request change frontend?
+        id: scope
+        if: github.event_name == 'pull_request' && github.event.action != 'closed'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          files="$(gh api --paginate "repos/$REPOSITORY/pulls/$PR_NUMBER/files" --jq '.[].filename')"
+          if printf '%s\n' "$files" | grep -q '^frontend/'; then
+            echo "frontend=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "frontend=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Compose message
         id: msg
+        if: github.event_name != 'pull_request' || github.event.action == 'closed' || steps.scope.outputs.frontend == 'true'
         env:
           EVENT_NAME: ${{ github.event_name }}
           ACTION: ${{ github.event.action }}
@@ -51,7 +70,7 @@ jobs:
               if [ "$ACTION" = "closed" ]; then
                 html="<b>Злито в $BASE_REF</b>: $(link "$PR_HTML_URL" "$text")"
               else
-                html="<b>Потрібне ревʼю</b> ($BASE_REF): $(link "$PR_HTML_URL" "$text")"
+                html="<b>Потрібне ревʼю</b> ($BASE_REF, frontend): $(link "$PR_HTML_URL" "$text")"
               fi
               ;;
             workflow_run)
@@ -62,6 +81,7 @@ jobs:
           printf 'html=%s\n' "$html" >> "$GITHUB_OUTPUT"
 
       - name: Post to Teams
+        if: steps.msg.outputs.html != ''
         env:
           TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
           MSG_HTML: ${{ steps.msg.outputs.html }}
