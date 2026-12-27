@@ -170,6 +170,26 @@ flowchart LR
 - [ ] Пайплайни: `app.yml`, `infra.yml`, `configure.yml`.
 - [ ] Iteration paths за спринтами (розділ 9).
 
+### 6.1. GitHub — до переносу в Azure Repos
+
+Рішення 27.12: поки організації в Azure DevOps немає, репозиторій живе на GitHub
+(`coutAndrii16/cloudfilms-app`, публічний). Правила ті самі, що вище, — інші засоби:
+
+| Що | Де на GitHub | Стан |
+|---|---|---|
+| Гілка за замовчуванням — `develop`; дозволені squash і rebase, merge commits вимкнені | Settings → General | ⬜ |
+| Secret scanning і push protection (безкоштовно для публічних репозиторіїв) | Settings → Code security | ⬜ |
+| Ruleset для `main` і `develop`: без прямих push і force push, видалення заборонене, PR обов'язковий, перевірки CI обов'язкові (`dotnet`, `frontend`, `docker`, `gitleaks`), лінійна історія | Rules → Rulesets | ⬜ |
+| 1 схвалення і ревʼю від Code Owners — після того, як команда стане collaborators | ruleset; Settings → Collaborators | ⬜ |
+| CI: lint → test → build, збірка образів без push, gitleaks | `.github/workflows/ci.yml` | ✅ |
+| Шаблон PR і CODEOWNERS | `.github/pull_request_template.md`, `.github/CODEOWNERS` | ✅ |
+
+Відмінність від Azure DevOps: «Rebase and merge» на GitHub переписує SHA, тож коміт
+у `main` — не той самий об'єкт, що в `develop` (розділ 3). Поки немає деплою, це
+не впливає; в Azure Repos для `main` перемкнути на «Rebase and fast-forward».
+Після переносу: політики гілок і обов'язкові ревʼюери замість ruleset і CODEOWNERS,
+`pipelines/app.yml` замість Actions.
+
 ## 7. Тестування
 
 Тести — до гілки `develop`, а не після: PR не зіллється без зеленого CI.
@@ -213,7 +233,7 @@ REST-частину колекції імпортуємо з `docs/api/openapi.y
 | `cloudfilms-infra` | що існує в Azure | `bootstrap/`, `stack/`, `pipelines/` — шаблон Movies |
 | `cloudfilms-configuration` | як налаштована кожна VM | `roles/`, `inventories/dev`, `inventories/prod`, `pipelines/` |
 
-`cloudfilms-app` — цей репозиторій: у ньому також документи й дизайн-система.
+`cloudfilms-app` — цей репозиторій: у ньому також документи.
 
 ```text
 cloudfilms-app/
@@ -234,8 +254,8 @@ cloudfilms-app/
 ├── compose.yaml
 ├── .env.example
 ├── .azuredevops/pull_request_template.md  # шаблон опису PR
-├── .zcode/                       # команди, субагенти, skill і hook агента ZCode
-└── specs/, ZCode/                 # дизайн-система: вимоги й плагіни Figma
+├── .github/                      # CI (workflows/ci.yml), шаблон PR і CODEOWNERS (GitHub)
+└── .zcode/                       # команди, субагенти, skill і hook агента ZCode
 ```
 
 Правила шляхів:

@@ -41,8 +41,14 @@ frontend/*.tar.gz
 Presentations/
 samples/
 /CloudFilms.pdf
-usefullTools/*.pdf
-/ZCode/pdf-imgs/
+
+# Дизайн-система (вимоги, плагіни Figma, токени, інструкція Figma MCP) — лише локально,
+# повернемо за потреби (рішення 27.12)
+/specs/
+/ZCode/
+/usefullTools/
+/design.md
+/docs/figma-mcp.md
 
 # Службові папки інструментів (не частина проєкту)
 .mimosa/

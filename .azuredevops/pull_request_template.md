@@ -25,7 +25,7 @@
 Хто має схвалити — обов'язкові ревʼюери за областю
 (замість CODEOWNERS, якого в Azure DevOps немає):
 - src/, tests/ (бекенд) — Андрій
-- frontend/, specs/, ZCode/ (фронт, дизайн-система) — Олексій
+- frontend/ (фронт) — Олексій
 - схема БД і міграції — Олександр
 - docs/contract.md, pipelines/, scripts/, compose.yaml, .env.example — Павло
 - PR у main (реліз) — Андрій

@@ -19,6 +19,7 @@ Date: 2026-12-10
 | npm | `frontend/package.json` → `packageManager`, `.npmrc` → `save-exact=true` | нові залежності ставляться точно, не `^` |
 | npm lock | `frontend/package-lock.json` | `npm ci` — точне дерево |
 | Docker | `Dockerfile` × 3 | точні immutable-теги, без `latest` |
+| GitHub Actions | `.github/workflows/ci.yml` | Actions закріплені за commit SHA, образи — за точним тегом |
 
 ## Версії
 
@@ -92,11 +93,24 @@ Date: 2026-12-10
 > `global.json` дозволяє `latestFeature` у межах 10.0.x: локально
 > використовується 10.0.303, у Docker — 10.0.404, обидва — .NET 10 LTS.
 
+### GitHub Actions (CI на GitHub)
+
+| Що | Версія | Де |
+|---|---|---|
+| Runner | `ubuntu-24.04` | усі job у `ci.yml` |
+| `actions/checkout` | v7.0.1 (`3d3c42e`) | закріплений за commit SHA |
+| `actions/setup-dotnet` | v6.1.0 (`0f4a354`) | SDK — із `global.json` |
+| `actions/setup-node` | v7.2.0 (`8fccf15`) | Node — із `.nvmrc` |
+| `actions/upload-artifact` | v7.0.2 (`cf430e0`) | результати тестів (TRX) |
+| `ghcr.io/gitleaks/gitleaks` | v8.30.1 | сканування секретів у CI |
+
+Повні SHA — у `.github/workflows/ci.yml`; оновлення — окремим PR за правилом нижче.
+
 ### Інструменти через npx (не залежності проєкту)
 
 | Пакет | Версія | Де |
 |---|---|---|
-| `figma-developer-mcp` | 0.13.2 | `docs/figma-mcp.md` — сервер `figma-api` в особистому конфігу |
+| `figma-developer-mcp` | 0.13.2 | сервер `figma-api` в особистому конфігу (інструкція — поза репозиторієм) |
 
 ## Правило оновлення
 

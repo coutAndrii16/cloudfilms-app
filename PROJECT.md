@@ -52,7 +52,7 @@ CloudFilms — вебсистема бронювання квитків у кі�
 
 | Репозиторій | Відповідає на питання | Що всередині |
 |---|---|---|
-| `cloudfilms-app` — цей репозиторій | що робить застосунок | `CloudFilms.slnx`; `src/` (Api, Worker, Application із модулями, Domain, Infrastructure); `frontend/`; `tests/`; `docs/`; `pipelines/app.yml`; `scripts/`; `compose.yaml`; журнали рішень і дизайн-система (`specs/`, `ZCode/`) |
+| `cloudfilms-app` — цей репозиторій | що робить застосунок | `CloudFilms.slnx`; `src/` (Api, Worker, Application із модулями, Domain, Infrastructure); `frontend/`; `tests/`; `docs/`; `pipelines/app.yml`; `scripts/`; `compose.yaml`; журнали рішень |
 | `cloudfilms-infra` | що існує в Azure | `bootstrap/`, `stack/`, `pipelines/` — Terraform |
 | `cloudfilms-configuration` | як налаштована кожна VM | `roles/`, `inventories/dev`, `inventories/prod`, `pipelines/` — Ansible |
 
@@ -73,9 +73,8 @@ CloudFilms — вебсистема бронювання квитків у кі�
   Dockerfiles, перевірка конфігурації, `/` і `/healthz` без БД; доменної логіки
   ще немає. ADR-0001…0021 — 18 Accepted, 2 Proposed, 1 Deferred; контракт
   (ред. 4) і беклог (10 епіків, 34 stories) — Proposed; архітектура і схема
-  простими лініями, delivery і десять живих документів; вимоги дизайн-системи
-  `specs/01…04` і код плагінів
-  Figma 00–09 зі smoke-тестами.
+  простими лініями, delivery і десять живих документів. Дизайн-система
+  (`specs/`, `ZCode/`) — з 27.12 поза репозиторієм.
 
 ## Наступні кроки
 
