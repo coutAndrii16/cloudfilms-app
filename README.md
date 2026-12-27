@@ -53,7 +53,7 @@ cloudfilms-app/
 | `src/`, `frontend/`, `tests/` | застосунок |
 | `docs/` | ADR, архітектура, контракт «код ↔ середовище», delivery, беклог, guidelines |
 | `docs/decisions/` | журнал рішень команди — `Уточнення_та_рішення_<дата>.md` |
-| `.github/` | CI на GitHub Actions, шаблон PR, CODEOWNERS |
+| `.github/` | CI на GitHub Actions, сповіщення в Teams, Dependabot, шаблон PR, CODEOWNERS |
 | `.zcode/` | агентні ресурси: команди `/review`, `/fix-issue`, субагенти, skill `release`, hook перевірки команд |
 
 ## Версії

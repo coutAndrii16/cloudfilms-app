@@ -20,6 +20,7 @@ Date: 2026-12-10
 | npm lock | `frontend/package-lock.json` | `npm ci` — точне дерево |
 | Docker | `Dockerfile` × 3 | точні immutable-теги, без `latest` |
 | GitHub Actions | `.github/workflows/ci.yml` | Actions закріплені за commit SHA, образи — за точним тегом |
+| Оновлення залежностей | `.github/dependabot.yml` | Dependabot щотижня відкриває PR `chore(deps): …`: minor і patch — групою, major — лише вручну; цей файл правлять у тому ж PR |
 
 ## Версії
 

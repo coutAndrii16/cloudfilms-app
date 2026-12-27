@@ -1,0 +1,43 @@
+# Dependabot: оновлення залежностей — лише окремими PR (ADR-0017, docs/versioning.md).
+# Щотижня. Minor і patch — одним PR на екосистему; major — тільки вручну.
+# Злиття такого PR: у ньому ж оновлюється docs/versioning.md.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule: &weekly
+      interval: "weekly"
+      day: "monday"
+    commit-message: &deps
+      prefix: "chore(deps)"
+    groups: &grouped
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+    open-pull-requests-limit: &limit 5
+    ignore: &only-minor-and-patch
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: "nuget"
+    directory: "/"
+    schedule: *weekly
+    commit-message: *deps
+    groups: *grouped
+    open-pull-requests-limit: *limit
+    ignore: *only-minor-and-patch
+
+  - package-ecosystem: "npm"
+    directory: "/frontend"
+    schedule: *weekly
+    commit-message: *deps
+    groups: *grouped
+    open-pull-requests-limit: *limit
+    ignore: *only-minor-and-patch
+
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule: *weekly
+    commit-message: *deps
+    groups: *grouped
+    open-pull-requests-limit: *limit
+    ignore: *only-minor-and-patch

@@ -1,0 +1,80 @@
+name: Notify Teams
+
+# Сповіщення в канал Teams за зразком гуртка (docs/delivery.md §6.2):
+# подія → JSON {"detailedMessage": {"html": …}} → секретна адреса вебхуку Workflows.
+# Підписано лише на те, що потребує дії або корисно знати команді:
+#   - PR відкрито, переведено з чернетки, перевідкрито або запрошено ревʼюера — потрібне ревʼю;
+#   - PR злито — команда бачить, що шматок роботи зроблено;
+#   - CI впав — потрібне виправлення.
+# Адреса вебхуку — секрет репозиторія TEAMS_WEBHOOK_URL; без нього нічого не надсилається.
+on:
+  pull_request:
+    branches: [main, develop]
+    types: [opened, ready_for_review, reopened, review_requested, closed]
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    # Значення події потрапляють у скрипт лише через env: заголовок PR пише будь-хто.
+    if: >-
+      (github.event_name == 'pull_request' &&
+       (github.event.action != 'closed' || github.event.pull_request.merged == true)) ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'failure')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Compose message
+        id: msg
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          ACTION: ${{ github.event.action }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          PR_HTML_URL: ${{ github.event.pull_request.html_url }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_USER: ${{ github.event.pull_request.user.login }}
+          RUN_HTML_URL: ${{ github.event.workflow_run.html_url }}
+          RUN_NAME: ${{ github.event.workflow_run.name }}
+          RUN_BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          set -euo pipefail
+          escape() { sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g' -e 's/"/\&quot;/g'; }
+          link() { printf '<a href="%s">%s</a>' "$1" "$2"; }
+          case "$EVENT_NAME" in
+            pull_request)
+              text="$(printf '%s' "PR №$PR_NUMBER: $PR_TITLE ($PR_USER)" | escape)"
+              if [ "$ACTION" = "closed" ]; then
+                html="<b>Злито в $BASE_REF</b>: $(link "$PR_HTML_URL" "$text")"
+              else
+                html="<b>Потрібне ревʼю</b> ($BASE_REF): $(link "$PR_HTML_URL" "$text")"
+              fi
+              ;;
+            workflow_run)
+              html="<b>CI впав</b>: $RUN_NAME на гілці $RUN_BRANCH — $(link "$RUN_HTML_URL" "лог запуску")"
+              ;;
+            *) exit 0 ;;
+          esac
+          printf 'html=%s\n' "$html" >> "$GITHUB_OUTPUT"
+
+      - name: Post to Teams
+        env:
+          TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
+          MSG_HTML: ${{ steps.msg.outputs.html }}
+        run: |
+          set -euo pipefail
+          if [ -z "$TEAMS_WEBHOOK_URL" ]; then
+            echo "::notice::TEAMS_WEBHOOK_URL is not set — notification skipped (docs/delivery.md, section 6.2)"
+            exit 0
+          fi
+          code="$(jq -n --arg html "$MSG_HTML" '{detailedMessage: {html: $html}}' \
+            | curl -sS -o /dev/null -w '%{http_code}' -X POST \
+                -H 'Content-Type: application/json' --data @- "$TEAMS_WEBHOOK_URL")" \
+            || { echo "::warning::Teams webhook request failed"; exit 0; }
+          if [ "$code" != "202" ] && [ "$code" != "200" ]; then
+            echo "::warning::Teams webhook answered HTTP $code"
+          fi

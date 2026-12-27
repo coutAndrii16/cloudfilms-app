@@ -185,6 +185,8 @@ flowchart LR
 | 1 схвалення і ревʼю від Code Owners — після того, як команда стане collaborators (зараз схвалень 0: в репозиторії один учасник) | ruleset; Settings → Collaborators | ⬜ |
 | CI: lint → test → build, збірка образів без push, gitleaks | `.github/workflows/ci.yml` | ✅ |
 | Шаблон PR і CODEOWNERS | `.github/pull_request_template.md`, `.github/CODEOWNERS` | ✅ |
+| Dependabot: безпекові оновлення й щотижневі PR `chore(deps): …` за ADR-0017 | Settings → Code security; `.github/dependabot.yml` | ✅ |
+| Сповіщення в Teams — розділ 6.2 | workflow готовий; канал, потік у Teams і секрет — не зроблено | ⬜ |
 
 Відмінність від Azure DevOps — злиття `develop` → `main`. На GitHub немає
 «Rebase and fast-forward», а «Rebase and merge» переписує SHA, тож після кожного
@@ -194,6 +196,24 @@ commit: історія `main` нелінійна, але коміти `develop` 
 перемкнути на «Rebase and fast-forward».
 Після переносу: політики гілок і обов'язкові ревʼюери замість ruleset і CODEOWNERS,
 `pipelines/app.yml` замість Actions.
+
+### 6.2. Сповіщення в Teams
+
+За зразком гуртка (засідання №6): подія → JSON → секретна адреса вебхуку
+застосунку Workflows у Teams. Підписуємось лише на те, що потребує дії або
+корисно знати команді: новий PR (потрібне ревʼю), CI впав (потрібне виправлення),
+PR злито (шматок роботи зроблено). Кожен коміт — шум, його не надсилаємо.
+
+| Крок | Хто | Стан |
+|---|---|---|
+| Канал проєкту в Teams команди гуртка | Павло | ⬜ |
+| Потік у Teams: Workflows → шаблон із тригером «When a Teams webhook request is received»; Who can trigger — **Anyone**; дія «Post message in a chat or channel» → Flow bot → канал; у полі Message — вираз `triggerBody()?['detailedMessage']?['html']` | Андрій | ⬜ |
+| Адреса вебхуку — секрет репозиторія `TEAMS_WEBHOOK_URL` (Settings → Secrets and variables → Actions). Адреса містить підпис і є секретом: в чат і репозиторій її не пишуть; засвітилась — потік перестворюють | Андрій | ⬜ |
+| Події GitHub надсилає `.github/workflows/notify-teams.yml` у форматі `{"detailedMessage": {"html": …}}`; без секрета нічого не надсилає | код | ✅ |
+
+Після переносу в Azure Repos потік у Teams лишається, змінюється лише відправник:
+service hooks → **Web Hooks** → та сама адреса — «Pull request created», «Build completed»
+(статус Failed), «Pull request merge attempted» (Succeeded), як у демо гуртка.
 
 ## 7. Тестування
 
@@ -259,7 +279,7 @@ cloudfilms-app/
 ├── compose.yaml
 ├── .env.example
 ├── .azuredevops/pull_request_template.md  # шаблон опису PR
-├── .github/                      # CI (workflows/ci.yml), шаблон PR і CODEOWNERS (GitHub)
+├── .github/                      # CI, сповіщення в Teams, Dependabot, шаблон PR, CODEOWNERS (GitHub)
 └── .zcode/                       # команди, субагенти, skill і hook агента ZCode
 ```
 
