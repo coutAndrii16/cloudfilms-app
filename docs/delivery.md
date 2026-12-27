@@ -178,7 +178,7 @@ flowchart LR
 
 | Що | Де на GitHub | Стан |
 |---|---|---|
-| Гілка за замовчуванням — `develop`; заголовок squash-коміта = заголовок PR; гілка після злиття видаляється автоматично | Settings → General | ✅ |
+| Гілка за замовчуванням — `develop`; заголовок squash-коміта = заголовок PR; гілки після злиття не видаляються (рішення Андрія 27.12) | Settings → General | ✅ |
 | Secret scanning і push protection (безкоштовно для публічних репозиторіїв) | Settings → Code security | ✅ |
 | Ruleset `develop`: без прямих push і force push, видалення заборонене, PR обов'язковий, перевірки CI обов'язкові (`dotnet`, `frontend`, `docker`, `gitleaks`), лінійна історія, злиття лише squash | Rules → Rulesets | ✅ |
 | Ruleset `main`: те саме, але злиття — merge commit (див. нижче) | Rules → Rulesets | ✅ |
