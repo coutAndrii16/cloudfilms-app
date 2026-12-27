@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CloudFilms.Api/CloudFilms.Api.csproj" />
+    <Project Path="src/CloudFilms.Application/CloudFilms.Application.csproj" />
+    <Project Path="src/CloudFilms.Domain/CloudFilms.Domain.csproj" />
+    <Project Path="src/CloudFilms.Infrastructure/CloudFilms.Infrastructure.csproj" />
+    <Project Path="src/CloudFilms.Worker/CloudFilms.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CloudFilms.Api.Tests/CloudFilms.Api.Tests.csproj" />
+  </Folder>
+</Solution>

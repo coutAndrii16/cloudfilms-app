@@ -1,0 +1,7 @@
+{
+  "id": "prod",
+  "name": "prod",
+  "values": [
+    { "key": "baseUrl", "value": "https://cloudfilms.example.com", "type": "any", "enabled": true }
+  ]
+}

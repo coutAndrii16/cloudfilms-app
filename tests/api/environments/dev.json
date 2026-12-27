@@ -1,0 +1,7 @@
+{
+  "id": "dev",
+  "name": "dev",
+  "values": [
+    { "key": "baseUrl", "value": "http://localhost:8080", "type": "any", "enabled": true }
+  ]
+}

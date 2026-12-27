@@ -1,0 +1,33 @@
+# Контекст збірки Docker = корінь репозиторію.
+
+# Бінарні артефакти .NET
+**/bin/
+**/obj/
+
+# Залежності і збірки фронтенду
+frontend/node_modules/
+frontend/dist/
+
+# Секрети й локальні конфіги
+.env
+.env.*
+*.user
+
+# Тестові артефакти
+**/TestResults/
+**/coverage/
+
+# Документи й матеріали, які не потрібні в образі
+docs/
+specs/
+ZCode/
+Presentations/
+samples/
+usefullTools/
+*.md
+*.pdf
+
+# Конфігурація агента й службові папки інструментів
+.zcode/
+.mimosa/
+.git/

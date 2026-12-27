@@ -1,0 +1,101 @@
+{
+  "info": {
+    "name": "CloudFilms API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Ручна перевірка REST і GraphQL (контракт §8). Додаткові сценарії — у папці smoke.",
+    "_postman_variable_scope": "collection",
+    "_postman_exported_at": "2026-12-10T00:00:00.000Z",
+    "_postman_exported_using": "Postman/11.0.0"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "apiPath",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "healthPath",
+      "value": "/healthz",
+      "type": "string"
+    },
+    {
+      "key": "healthDeepPath",
+      "value": "/healthz?deep=1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "smoke",
+      "item": [
+        {
+          "name": "GET /",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/",
+            "header": [],
+            "description": "Скелет Api – має повертати 200 без БД."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Body has status ok\", function () { pm.expect(pm.response.json().status).to.eql(\"ok\"); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /healthz",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/healthz",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Body has status ok\", function () { pm.expect(pm.response.json().status).to.eql(\"ok\"); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /healthz?deep=1",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/healthz?deep=1",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 or 503\", function () { pm.expect([200, 503]).to.include(pm.response.code); });",
+                  "pm.test(\"Body has status field\", function () { pm.expect(pm.response.json()).to.have.property(\"status\"); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": []
+}

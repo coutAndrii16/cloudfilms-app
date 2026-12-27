@@ -1,0 +1,9 @@
+# Текстові файли — з LF і в репозиторії, і в робочій папці, незалежно від core.autocrlf на ПК.
+# Інакше на Windows після клонування з'являються CRLF, і dotnet format (та Prettier) падають.
+* text=auto eol=lf
+
+# Скрипти — з закінченням рядків їхньої платформи
+*.sh  text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf

@@ -1,0 +1,10 @@
+# Prettier конфігурація для фронтенду CloudFilms
+semi = true
+singleQuote = true
+tabWidth = 2
+printWidth = 100
+trailingComma = "es5"
+jsxSingleQuote = false
+bracketSpacing = true
+arrowParens = "always"
+plugins = ["prettier-plugin-tailwindcss"]

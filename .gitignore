@@ -1,0 +1,50 @@
+# Тимчасові файли Office (PowerPoint тощо), напр. ~$Demo.pptx
+~$*
+
+# Службові файли ОС
+Thumbs.db
+.DS_Store
+
+# Артефакти збірки .NET (інша папка — без.bin/obj/ у репозиторії)
+**/bin/
+**/obj/
+*.user
+*.cache
+
+# Артефакти фронтенду
+frontend/node_modules/
+frontend/dist/
+frontend/.npm/
+frontend/*.tar.gz
+
+# Секрети й локальні конфіги (User Secrets не комітимо — вони в профілі користувача)
+.env
+.env.*
+# .env.example — шаблон без секретів, він має бути в репозиторії (контракт §2)
+!.env.example
+*.pem
+*_key
+
+# Тестові артефакти
+**/TestResults/
+**/coverage/
+**/*.trx
+
+# Артефакти Docker
+*.tar.gz
+
+# Службові файли агента ZCode: плани сесій і локальні налаштування (а .zcode/commands, agents, skills, hooks, config.json — спільні, комітяться)
+.zcode/plans/
+.zcode/*.local.json
+
+# Матеріали гуртка (слайди, методички), чернетка CloudFilms.pdf і демо Movies — лише локально, не частина репозиторію
+Presentations/
+samples/
+/CloudFilms.pdf
+usefullTools/*.pdf
+/ZCode/pdf-imgs/
+
+# Службові папки інструментів (не частина проєкту)
+.mimosa/
+.idea/
+.vs/
