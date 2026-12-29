@@ -5,7 +5,7 @@
 `decisions/Уточнення_та_рішення_2026-12-04.md`, `decisions/Уточнення_та_рішення_2026-12-06.md`,
 `decisions/Уточнення_та_рішення_2026-12-07.md`, `decisions/Уточнення_та_рішення_2026-12-14.md`,
 `decisions/Уточнення_та_рішення_2026-12-26.md`, `decisions/Уточнення_та_рішення_2026-12-27.md`,
-`decisions/Уточнення_та_рішення_2026-12-28.md`, `PROJECT.md`.
+`decisions/Уточнення_та_рішення_2026-12-28.md`, `decisions/Уточнення_та_рішення_2026-12-29.md`, `PROJECT.md`.
 
 Кожне рішення розкладене за шаблоном Context → Options → Decision →
 Consequences. Чернетка ADR-0001 (воронова версія) — у `archive/0001-stack.draft.md`.
@@ -33,8 +33,8 @@ Consequences. Чернетка ADR-0001 (воронова версія) — у `
 | [adr/0017-version-pinning.md](adr/0017-version-pinning.md) | Фіксація версій технологій; оновлення — окремим PR | Accepted |
 | [adr/0018-public-media-blob.md](adr/0018-public-media-blob.md) | Постери — окремий публічний акаунт медіа, браузер читає з Blob напряму | Accepted |
 | [adr/0019-orders-tickets-refunds.md](adr/0019-orders-tickets-refunds.md) | Замовлення → позиції → квиток на місце; повернення по позиціях | Accepted |
-| [adr/0020-database-schema.md](adr/0020-database-schema.md) | Схема БД: 9 схем за модулями, міграції хвилями, uk/en парами колонок | **Proposed** |
-| [adr/0021-database-access.md](adr/0021-database-access.md) | Доступ до бази: окремі користувачі для Api, Worker і «лише читання», права на рівні схем | **Proposed** |
+| [adr/0020-database-schema.md](adr/0020-database-schema.md) | Схема БД: 9 схем за модулями, міграції хвилями, uk/en парами колонок | **Accepted** |
+| [adr/0021-database-access.md](adr/0021-database-access.md) | Доступ до бази: окремі користувачі для Api, Worker і «лише читання», права на рівні схем | **Accepted** |
 | [architecture/architecture.md](architecture/architecture.md) | C4 L1/L2, потоки, розгортання, SPOF, розбіжності, відповіді | живий документ |
 | [architecture/scheme.md](architecture/scheme.md) | Схема системи простими лініями: хто де живе, постери, Redis, події, квиток, локально/хмара | живий документ |
 | [architecture/tmdb-import.md](architecture/tmdb-import.md) | Імпорт з TMDB: черга → Worker → Blob → SQL; віддача постерів; Azurite; хто що робить | живий документ |

@@ -37,7 +37,7 @@ CloudFilms — вебсистема бронювання квитків у кі�
 
 - топологія мережі — одна VNet з підмережами чи hub-spoke як у Movies (S5/S9);
 - тариф Azure SQL (Basic) — підтверджує Павло;
-- ADR-0020, 0021 — Proposed; назви репозиторіїв — затвердити.
+- ADR-0020, 0021 — Accepted (29.12); назви репозиторіїв — затверджені.
 
 **Контейнери C4 L2** (`docs/architecture/architecture.md`): SPA (браузер) → nginx → Api → SQL / Blob даних / Queue / Key Vault / Redis; Worker читає Queue і пише постери в Blob медіа, який браузер читає напряму. Зовнішні системи: Entra ID, Google, TMDB, поштовий сервіс, LiqPay (після S14).
 
